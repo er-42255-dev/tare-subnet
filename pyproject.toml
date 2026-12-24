@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tare-subnet"
+version = "0.1.0"
+description = "A Bittensor subnet that pays royalties for better lossless compression"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["numpy>=1.24", "wasmtime>=30", "websockets>=13"]
+
+[project.optional-dependencies]
+subnet = ["bittensor>=11.3"]
+build = ["ziglang>=0.13"]
+test = ["pytest", "pytest-xdist"]
+
+[project.scripts]
+tare = "tare.cli:main"
+
+[tool.setuptools]
+packages = ["tare"]
+package-data = { tare = ["zero.wasm"] }
