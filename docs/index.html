@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tare: royalties for better compression</title>
+<meta name="description" content="A Bittensor subnet where authors file compression codecs, and earn a royalty on every byte they save on data that did not exist yet.">
+<style>
+:root{--ink:#141414;--mute:#5c5c5c;--line:#d9d9d9;--y:#ffd400;--y2:#ff9d00;--bad:#c4281b;--ok:#0b7a3b;--pad:clamp(18px,4vw,56px)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Bahnschrift,"DIN Alternate","Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums}
+main>section,header{padding:0 var(--pad);max-width:1240px;margin:0 auto}
+header{padding-top:26px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+header b{font-size:21px;letter-spacing:.02em}
+a{color:inherit;text-underline-offset:3px}
+h1{font-size:clamp(33px,5vw,60px);line-height:1.06;letter-spacing:-.02em;margin:34px 0 14px;max-width:17em;font-weight:650;text-wrap:balance}
+h2{font-size:clamp(24px,2.7vw,34px);line-height:1.15;margin:0 0 10px;font-weight:650;letter-spacing:-.01em}
+p{max-width:43em;margin:0 0 14px}
+.mute{color:var(--mute)}
+main>section{padding-top:72px}
+main>section:first-child{padding-top:0}
+button{font:inherit;font-weight:600;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:9px 16px;border-radius:3px;cursor:pointer;white-space:nowrap}
+button.main{background:var(--ink);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--y2);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* the beam: one bar as long as filing zero, and each filing takes its piece off the end */
+#beam{margin:26px 0 8px;height:128px;position:relative;display:flex}
+#beam div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 12px 14px;overflow:hidden;white-space:nowrap;transition:width .9s cubic-bezier(.2,.8,.2,1),margin .9s}
+#beam .rest{background:var(--ink);color:#fff;flex:1 1 0}
+#beam .rest b{font-size:42px;line-height:1.05;font-weight:650}
+#beam .cut{background:var(--y);margin-left:5px;width:0;padding-left:0}
+#beam .cut.on{padding-left:9px}
+#beam .cut.c2{background:var(--y2)}
+#beam .cut b{font-size:21px;line-height:1.2}
+#beam .cut.over{background:repeating-linear-gradient(135deg,#e6e6e6 0 7px,#f5f5f5 7px 14px)}
+table{border-collapse:collapse;width:100%;margin:18px 0 6px}
+th{font-weight:400;color:var(--mute);text-align:left;font-size:15px;padding:0 14px 6px 0;vertical-align:bottom}
+td{border-top:1px solid var(--line);padding:11px 14px 11px 0;vertical-align:top}
+td.n,th.n{text-align:right}
+td:last-child,th:last-child{padding-right:0}
+#rows td:last-child{padding-left:26px}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+.wide{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px)}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+#pot{display:flex;height:62px;margin:14px 0 10px;background:repeating-linear-gradient(135deg,#e6e6e6 0 7px,#f5f5f5 7px 14px)}
+#pot div{height:100%;transition:width .35s;overflow:hidden;white-space:nowrap;padding:18px 0 0;font-weight:600}
+#pot div.on{padding-left:12px}
+#verdict{min-height:112px;border-left:6px solid var(--line);padding:4px 0 4px 18px;margin-top:18px}
+#verdict.bad{border-color:var(--bad);color:var(--ink)}
+#verdict b{display:block;font-size:21px;margin-bottom:4px}
+pre{background:#f4f4f4;padding:16px 18px;overflow-x:auto;font:15px/1.55 ui-monospace,Consolas,Menlo,monospace;margin:14px 0}
+footer{padding:64px var(--pad) 48px;max-width:1240px;margin:0 auto;color:var(--mute)}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}#beam{height:104px}#beam .rest b{font-size:28px}#beam .cut b{font-size:17px}#beam .cut span{font-size:13px}main>section{padding-top:54px}td,th{padding-right:10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>Tare</b><span class="row" style="gap:20px"><a href="demo.mp4">Video</a><a id="repo" href="https://github.com/er-42255-dev/tare-subnet">Code</a></span></header>
+<main>
+<section>
+  <h1>File a better codec. Earn a royalty on every byte it saves.</h1>
+  <p>Tare is a Bittensor subnet for lossless compression. A codec is filed first and weighed later, on data that did not exist when it was filed.</p>
+  <p id="what" aria-live="polite">Fetching the newest blocks of the Bittensor network.</p>
+  <div id="beam" aria-hidden="true"><div class="rest"><b id="left">&nbsp;</b><span id="leftnote">&nbsp;</span></div><div class="cut" id="c0"><b></b><span></span></div><div class="cut c2" id="c1"><b></b><span></span></div></div>
+  <div class="wide"><table>
+    <thead><tr><th>Filed</th><th>Codec</th><th class="n">Size, bytes</th><th class="n">New saving</th><th style="padding-left:26px">Unpacked again</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <div class="row" style="margin-top:16px"><button class="main" id="again" disabled>Weigh newer blocks</button><button id="own">Weigh your own codec</button><input type="file" id="file" accept=".wasm" hidden><span class="mute" id="state"></span></div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>The royalty ends</h2>
+    <p>A filing earns for 90 days. After that the codec is free for everyone and still counts as known, so nobody can file it again. To keep earning, an author has to find something new.</p>
+    <p class="mute">In this example Drift is filed on day 0 and Season on day 30. The savings are the ones measured above.</p>
+  </div>
+  <div>
+    <label for="day"><b id="dayname">Day 45</b></label>
+    <input type="range" id="day" min="0" max="140" value="45">
+    <div id="pot" aria-hidden="true"><div id="p0" style="background:var(--y)"></div><div id="p1" style="background:var(--y2)"></div></div>
+    <p id="pottext" aria-live="polite"></p>
+  </div>
+</section>
+
+<section>
+  <h2>Try to cheat</h2>
+  <p>These are real modules, run on the blocks above under the validator's rules.</p>
+  <p class="mute">Validators do one thing this page skips. They scramble long one-off byte runs first, so an author cannot plant data that only their codec predicts. Their savings read a little lower than the ones above.</p>
+  <div class="row" id="cheats">
+    <button data-c="copy">File Season again</button>
+    <button data-c="liar">Claim 100 bytes</button>
+    <button data-c="smuggler">Hide the data in memory</button>
+  </div>
+  <div id="verdict" aria-live="polite"><span class="mute">Pick one.</span></div>
+</section>
+
+<section>
+  <h2>On a chain, with two validators</h2>
+  <p id="lnintro"></p>
+  <div class="wide"><table id="ln"></table></div>
+  <p class="mute">A private Subtensor chain with real main network blocks as data. Not yet on the public testnet. <a href="https://github.com/er-42255-dev/tare-subnet/blob/main/docs/LOCALNET.md">Full record</a></p>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Run it</h2>
+    <p>Weigh a codec exactly as a validator does, on blocks that are a minute old. Then use the winner on your own files.</p>
+    <p><a href="https://github.com/er-42255-dev/tare-subnet/blob/main/docs/MECHANISM.md">Rules and attacks</a><br><a href="https://github.com/er-42255-dev/tare-subnet/blob/main/docs/MEASUREMENTS.md">Measurements</a><br><a href="https://github.com/er-42255-dev/tare-subnet/blob/main/docs/PITCH.md">Who pays for this</a></p>
+  </div>
+  <pre>pip install ".[build]"
+sh codecs/build.sh
+tare weigh build/drift.wasm build/season.wasm
+tare squeeze events.bin events.tare --codec build/season.wasm
+tare restore events.tare back.bin --codec build/season.wasm</pre>
+</section>
+</main>
+<footer>Filing zero is LZMA from the public domain LZMA SDK by Igor Pavlov. Everything else here was written for this project. MIT License, Lee Ye-rin, 2026.</footer>
+<script src="data.js"></script>
+<script src="sample.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

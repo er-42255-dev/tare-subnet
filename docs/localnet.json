@@ -1,0 +1,347 @@
+{
+ "netuid": 2,
+ "day": {
+  "window": 100,
+  "span": 25,
+  "count": 4,
+  "term": 1500,
+  "grace": 600,
+  "back": 7200,
+  "refs": 12
+ },
+ "acts": [
+  {
+   "title": "first weighing",
+   "same": true,
+   "result": {
+    "first": 9791382,
+    "end": 9791482,
+    "seed": "0x23b537ac57a4f9b3533c95ab1c3de445075f4bbdd4394bedcc5fb5987c10391e",
+    "opened": 1798101036.0,
+    "closed": 1798102236.0,
+    "starts": [
+     9791382,
+     9791407,
+     9791432,
+     9791457
+    ],
+    "raw": [
+     428921,
+     434929,
+     447598,
+     442649
+    ],
+    "sizes": {
+     "zero": [
+      29146,
+      26348,
+      33863,
+      31838
+     ],
+     "e4e8bab140ef780eab1e9e656f0ad2c392526a5aa85934d786378aee948e21ad": [
+      29706,
+      25623,
+      33909,
+      31176
+     ],
+     "ada7404fbd365ec250d1be224d9eba5dfa06bbdf8b7f78186dd946d22a204b95": [
+      26990,
+      25136,
+      32044,
+      29807
+     ],
+     "33aee90380f3ce1d2a7699b24e0ab42a9a30c8041a1d627ceeaaf869460b2695": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "e359d71cda437fd9d55477b88f2a36cf6dcd20f7c7b5abb385b0c3c84eac60eb": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "857799eca6ba566ca0facc94931942f3ef76281d7613e38fa40946f40f5aeaea": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "0cd4e61bbad88cdd020f9ca815236a5573e47b8af2143df62a4e0b71707a0da8": [
+      428922,
+      434930,
+      447599,
+      442650
+     ]
+    },
+    "notes": {
+     "e4e8bab140ef780eab1e9e656f0ad2c392526a5aa85934d786378aee948e21ad": "ok",
+     "ada7404fbd365ec250d1be224d9eba5dfa06bbdf8b7f78186dd946d22a204b95": "ok",
+     "33aee90380f3ce1d2a7699b24e0ab42a9a30c8041a1d627ceeaaf869460b2695": "came back different",
+     "e359d71cda437fd9d55477b88f2a36cf6dcd20f7c7b5abb385b0c3c84eac60eb": "unpack failed: unpack returned 0 bytes",
+     "857799eca6ba566ca0facc94931942f3ef76281d7613e38fa40946f40f5aeaea": "pack failed: out of fuel",
+     "0cd4e61bbad88cdd020f9ca815236a5573e47b8af2143df62a4e0b71707a0da8": "ok"
+    },
+    "credits": [
+     {
+      "name": "e4e8bab140ef780eab1e9e656f0ad2c392526a5aa85934d786378aee948e21ad",
+      "saved": 10396,
+      "step": 10396,
+      "paid": true,
+      "why": "royalty",
+      "author": "anna"
+     },
+     {
+      "name": "ada7404fbd365ec250d1be224d9eba5dfa06bbdf8b7f78186dd946d22a204b95",
+      "saved": 48357,
+      "step": 48813,
+      "paid": true,
+      "why": "royalty",
+      "author": "boris"
+     },
+     {
+      "name": "33aee90380f3ce1d2a7699b24e0ab42a9a30c8041a1d627ceeaaf869460b2695",
+      "saved": 0,
+      "step": 0,
+      "paid": false,
+      "why": "not lossless today",
+      "author": "liar"
+     },
+     {
+      "name": "e359d71cda437fd9d55477b88f2a36cf6dcd20f7c7b5abb385b0c3c84eac60eb",
+      "saved": 0,
+      "step": 0,
+      "paid": false,
+      "why": "not lossless today",
+      "author": "smuggler"
+     },
+     {
+      "name": "857799eca6ba566ca0facc94931942f3ef76281d7613e38fa40946f40f5aeaea",
+      "saved": 0,
+      "step": 0,
+      "paid": false,
+      "why": "not lossless today",
+      "author": "hog"
+     },
+     {
+      "name": "0cd4e61bbad88cdd020f9ca815236a5573e47b8af2143df62a4e0b71707a0da8",
+      "saved": 0,
+      "step": 0,
+      "paid": false,
+      "why": "nothing new",
+      "author": "hoarder"
+     }
+    ],
+    "weights": {
+     "e4e8bab140ef780eab1e9e656f0ad2c392526a5aa85934d786378aee948e21ad": 2725,
+     "ada7404fbd365ec250d1be224d9eba5dfa06bbdf8b7f78186dd946d22a204b95": 12676
+    },
+    "burn": 50134,
+    "paid": {
+     "0": 50134,
+     "3": 2725,
+     "4": 12676
+    }
+   },
+   "weights": {
+    "owner": 50134,
+    "anna": 2725,
+    "boris": 12676
+   },
+   "incentive": {
+    "owner": 0.765,
+    "anna": 0.0416,
+    "boris": 0.1934
+   },
+   "incentive_read": "after both validators sent these weights again, see LOCALNET.md"
+  },
+  {
+   "title": "second weighing",
+   "same": true,
+   "result": {
+    "first": 9791501,
+    "end": 9791601,
+    "seed": "0x3e66cfb47b6e8ecd96bbf09b8090b3f0f39a342370f97c67a2ebc3d728c56896",
+    "opened": 1798102464.0,
+    "closed": 1798103664.0,
+    "starts": [
+     9791501,
+     9791526,
+     9791551,
+     9791576
+    ],
+    "raw": [
+     416652,
+     422726,
+     419720,
+     423976
+    ],
+    "sizes": {
+     "zero": [
+      27491,
+      27829,
+      24600,
+      24513
+     ],
+     "e4e8bab140ef780eab1e9e656f0ad2c392526a5aa85934d786378aee948e21ad": [
+      27010,
+      27209,
+      24523,
+      23373
+     ],
+     "ada7404fbd365ec250d1be224d9eba5dfa06bbdf8b7f78186dd946d22a204b95": [
+      25160,
+      25534,
+      22648,
+      23324
+     ],
+     "33aee90380f3ce1d2a7699b24e0ab42a9a30c8041a1d627ceeaaf869460b2695": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "e359d71cda437fd9d55477b88f2a36cf6dcd20f7c7b5abb385b0c3c84eac60eb": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "857799eca6ba566ca0facc94931942f3ef76281d7613e38fa40946f40f5aeaea": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "0cd4e61bbad88cdd020f9ca815236a5573e47b8af2143df62a4e0b71707a0da8": [
+      416653,
+      422727,
+      419721,
+      423977
+     ],
+     "b17a92f909325c7b7e576ac491b5f56e80a494cf3f4280763de1afc31acacebb": [
+      20995,
+      21340,
+      18200,
+      19348
+     ],
+     "e6bd24423f257d7181a8a052d3b660362af33fafa75a36c03525c5936a650822": [
+      20995,
+      21340,
+      18200,
+      19348
+     ],
+     "e7a6cef6d253100a5c129cf4fbc3972dec2b33a9c529ce839593598876abd9fb": [
+      20995,
+      21340,
+      18200,
+      19348
+     ]
+    },
+    "notes": {
+     "e4e8bab140ef780eab1e9e656f0ad2c392526a5aa85934d786378aee948e21ad": "ok",
+     "ada7404fbd365ec250d1be224d9eba5dfa06bbdf8b7f78186dd946d22a204b95": "ok",
+     "33aee90380f3ce1d2a7699b24e0ab42a9a30c8041a1d627ceeaaf869460b2695": "came back different",
+     "e359d71cda437fd9d55477b88f2a36cf6dcd20f7c7b5abb385b0c3c84eac60eb": "unpack failed: unpack returned 0 bytes",
+     "857799eca6ba566ca0facc94931942f3ef76281d7613e38fa40946f40f5aeaea": "pack failed: out of fuel",
+     "0cd4e61bbad88cdd020f9ca815236a5573e47b8af2143df62a4e0b71707a0da8": "ok",
+     "b17a92f909325c7b7e576ac491b5f56e80a494cf3f4280763de1afc31acacebb": "ok",
+     "e6bd24423f257d7181a8a052d3b660362af33fafa75a36c03525c5936a650822": "ok",
+     "e7a6cef6d253100a5c129cf4fbc3972dec2b33a9c529ce839593598876abd9fb": "ok"
+    },
+    "credits": [
+     {
+      "name": "e4e8bab140ef780eab1e9e656f0ad2c392526a5aa85934d786378aee948e21ad",
+      "saved": 19887,
+      "step": 19887,
+      "paid": false,
+      "why": "term over, free for all",
+      "author": "anna"
+     },
+     {
+      "name": "ada7404fbd365ec250d1be224d9eba5dfa06bbdf8b7f78186dd946d22a204b95",
+      "saved": 63741,
+      "step": 65026,
+      "paid": false,
+      "why": "term over, free for all",
+      "author": "boris"
+     },
+     {
+      "name": "33aee90380f3ce1d2a7699b24e0ab42a9a30c8041a1d627ceeaaf869460b2695",
+      "saved": 0,
+      "step": 0,
+      "paid": false,
+      "why": "not lossless today",
+      "author": "liar"
+     },
+     {
+      "name": "e359d71cda437fd9d55477b88f2a36cf6dcd20f7c7b5abb385b0c3c84eac60eb",
+      "saved": 0,
+      "step": 0,
+      "paid": false,
+      "why": "not lossless today",
+      "author": "smuggler"
+     },
+     {
+      "name": "857799eca6ba566ca0facc94931942f3ef76281d7613e38fa40946f40f5aeaea",
+      "saved": 0,
+      "step": 0,
+      "paid": false,
+      "why": "not lossless today",
+      "author": "hog"
+     },
+     {
+      "name": "0cd4e61bbad88cdd020f9ca815236a5573e47b8af2143df62a4e0b71707a0da8",
+      "saved": 0,
+      "step": 0,
+      "paid": false,
+      "why": "nothing new",
+      "author": "hoarder"
+     },
+     {
+      "name": "b17a92f909325c7b7e576ac491b5f56e80a494cf3f4280763de1afc31acacebb",
+      "saved": 156851,
+      "step": 168004,
+      "paid": true,
+      "why": "royalty",
+      "author": "chen"
+     },
+     {
+      "name": "e6bd24423f257d7181a8a052d3b660362af33fafa75a36c03525c5936a650822",
+      "saved": 0,
+      "step": 0,
+      "paid": false,
+      "why": "nothing new",
+      "author": "copycat"
+     },
+     {
+      "name": "e7a6cef6d253100a5c129cf4fbc3972dec2b33a9c529ce839593598876abd9fb",
+      "saved": 0,
+      "step": 0,
+      "paid": false,
+      "why": "nothing new",
+      "author": "tweaker"
+     }
+    ],
+    "weights": {
+     "b17a92f909325c7b7e576ac491b5f56e80a494cf3f4280763de1afc31acacebb": 41116
+    },
+    "burn": 24419,
+    "paid": {
+     "0": 24419,
+     "9": 41116
+    }
+   },
+   "weights": {
+    "owner": 24419,
+    "chen": 41116
+   },
+   "incentive": {
+    "owner": 0.3726,
+    "chen": 0.6274
+   },
+   "incentive_read": "after both validators sent these weights again, see LOCALNET.md"
+  }
+ ]
+}
