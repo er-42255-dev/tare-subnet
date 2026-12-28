@@ -1,6 +1,6 @@
 # Measurements
 
-All on 24 December 2026. The data is the raw `System.Events` value of Bittensor main network blocks. Every size below was unpacked again and compared.
+All on 24 December 2026, except the last check of 29 December. The data is the raw `System.Events` value of Bittensor main network blocks. Every size below was unpacked again and compared.
 
 ## The codecs
 
@@ -46,6 +46,21 @@ Four segments, as stored. Season was trained four times, each time on older bloc
 | never (Drift) | 171,640 |
 
 So a filing loses value on its own, and somebody can earn by filing a fresh one.
+
+## Checked again on 29 December
+
+These are the modules filed on testnet NetUID 812 ([TESTNET.md](TESTNET.md)). Season was trained on blocks 9,823,502 to 9,823,551. We weighed the 150 blocks from 9,823,557 to 9,823,706, so it had seen none of them.
+
+| | As stored, bytes | Under validator rules, bytes |
+|---|---|---|
+| Filing zero, LZMA | 263,872 | 286,551 |
+| Drift | 259,942 | 282,005 |
+| **Season** | **206,397** | **244,908** |
+| All together against LZMA | **−21.8%** | **−14.5%** |
+
+A few minutes later we put the Season of 24 December next to the new one, on blocks 9,823,567 to 9,823,716, as stored. LZMA needed 263,337 bytes, the five-day-old Season 217,169 and the new one 208,274. Five days cost it about 4%.
+
+**One segment is a small sample.** The demo page weighs 25 blocks at a time. On single segments we have seen the total saving anywhere from 8.5% to 38.1%, and Drift alone can come out larger than LZMA. Validators use 16 segments and the middle half of them for this reason.
 
 ## Repeat it
 
