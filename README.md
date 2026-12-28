@@ -26,7 +26,7 @@ Sixteen random segments from two hours of new main network blocks, 7.9 MB, weigh
 | 3 | **Season**, Drift with 50 old blocks in memory | **555,232** | **15.0%** | **59.8%** |
 | | burned | | | 28.2% |
 
-On the data as it is stored, without the anti-cheating step, all three together leave **22% fewer bytes than LZMA**. More, including what did not work, is in [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
+On the data as it is stored, without the anti-cheating step, all three together leave **22% fewer bytes than LZMA**. We checked again on 29 December with the modules filed on testnet and 150 newer blocks: 21.8%. More, including what did not work, is in [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
 
 ## Run it
 
