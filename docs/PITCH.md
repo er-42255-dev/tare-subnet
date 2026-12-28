@@ -48,11 +48,11 @@ A validator needs about 22 seconds of one processor core per segment for our hea
 
 ## Getting there
 
-1. **January 2027.** Open on testnet with the event lane. Invite the authors who took part in Apex's contests.
+1. **January 2027.** The event lane has been open on testnet, NetUID 812, since 28 December. Invite the authors who took part in Apex's contests to beat it.
 2. **First quarter.** Add two public lanes with other shapes: weather station records and machine sensor logs. Ask five archive owners for a sample and tell them what the scale says.
 3. **Second quarter.** One paying lane. Price: a fifth of the measured saving.
 4. **After that.** Speed classes, so that a live stream can be a customer too.
 
 ## What we do not know yet
 
-We have no customer and have not interviewed one. We are not on testnet yet. The winner is slow: about 50 KB a second. Most of what it saves on this lane comes from remembering old blocks. That is allowed, it is what a dictionary does, and a customer's data may offer less of it.
+We have no customer and have not interviewed one. On testnet every filing is still our own. The winner is slow: about 50 KB a second. Most of what it saves on this lane comes from remembering old blocks. That is allowed, it is what a dictionary does, and a customer's data may offer less of it.

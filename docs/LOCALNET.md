@@ -2,7 +2,7 @@
 
 On 24 December 2026 we ran all of Tare on one machine: a fresh Subtensor chain in Docker, a subnet on it, nine authors and two validators. The chain was private. The data on the scale was not: both weighings used Bittensor main network blocks that did not exist when the codecs were filed.
 
-This is not the public testnet. The subnet has no public number yet.
+This is not the public testnet. For that see [TESTNET.md](TESTNET.md).
 
 ## How it was set up
 
