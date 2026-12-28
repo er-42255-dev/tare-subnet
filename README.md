@@ -12,7 +12,7 @@ Tare is a Bittensor subnet for lossless compression, run like a small patent off
 
 [**Try it in the browser**](https://er-42255-dev.github.io/tare-subnet/): it fetches Bittensor blocks that are under a minute old and weighs three codecs in front of you. [Video](https://er-42255-dev.github.io/tare-subnet/demo.mp4), two minutes.
 
-Testnet NetUID: **not registered yet**
+Testnet NetUID: **812**. Who runs what and what is filed: [docs/TESTNET.md](docs/TESTNET.md)
 
 ## What it does today
 
@@ -66,14 +66,14 @@ Then file it:
 
 ```
 pip install ".[subnet]"
-tare file mycodec.wasm --netuid N --url https://example.com/mycodec.wasm          # shows the digest
-tare file mycodec.wasm --netuid N --url https://example.com/mycodec.wasm --yes    # files it; now publish
+tare file mycodec.wasm --netuid 812 --url https://example.com/mycodec.wasm          # shows the digest
+tare file mycodec.wasm --netuid 812 --url https://example.com/mycodec.wasm --yes    # files it; now publish
 ```
 
 ## Validate
 
 ```
-tare validate --netuid N --wallet tare --hotkey default
+tare validate --netuid 812 --wallet tare --hotkey default
 ```
 
 A validator reads one day of blocks, draws 16 segments with a block hash, weighs all filings and sets weights. It repeats them every two hours, because the chain stops listening to a quiet validator. No GPU. Eight cores are plenty for the first dozens of filings.
@@ -85,16 +85,17 @@ docker run -d --name tare_chain -p 127.0.0.1:9945:9944 ghcr.io/raofoundation/sub
 python scripts/localnet.py --network ws://127.0.0.1:9945
 ```
 
-It takes about 50 minutes, because it waits for main network blocks that do not exist yet. Our run is written up in [docs/LOCALNET.md](docs/LOCALNET.md). `scripts/open_testnet.py` opens the subnet on the public testnet.
+It takes about 50 minutes, because it waits for main network blocks that do not exist yet. Our run is written up in [docs/LOCALNET.md](docs/LOCALNET.md). `scripts/open_testnet.py` is what opened NetUID 812 on the public testnet.
 
 ## Read more
 
 - [Rules, attacks and open problems](docs/MECHANISM.md)
+- [On the public testnet](docs/TESTNET.md)
 - [Measurements](docs/MEASUREMENTS.md)
 - [Who pays for this](docs/PITCH.md)
 
 ## Good to know
 
-This is new work, made for the 2026 Bittensor Global Hackathon. It is not on the public testnet yet, and it has no customers yet. The best codec is slow, about 50 KB a second. Only one kind of data is on the scale so far.
+This is new work, made for the 2026 Bittensor Global Hackathon. On the public testnet every key is still ours, and there are no customers yet. The best codec is slow, about 50 KB a second. Only one kind of data is on the scale so far.
 
 Filing zero contains the LZMA SDK by Igor Pavlov, which is in the public domain. Everything else is MIT.
