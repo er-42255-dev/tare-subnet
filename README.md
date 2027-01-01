@@ -12,7 +12,7 @@ Tare is a Bittensor subnet for lossless compression, run like a small patent off
 
 [**Try it in the browser**](https://er-42255-dev.github.io/tare-subnet/): it fetches Bittensor blocks that are under a minute old and weighs three codecs in front of you. [Video](https://er-42255-dev.github.io/tare-subnet/demo.mp4), two minutes.
 
-Testnet NetUID: **812**. Who runs what and what is filed: [docs/TESTNET.md](docs/TESTNET.md)
+Testnet NetUID: **812**. First weighed on 30 December 2026. What is filed and what it earned: [docs/TESTNET.md](docs/TESTNET.md)
 
 ## What it does today
 
