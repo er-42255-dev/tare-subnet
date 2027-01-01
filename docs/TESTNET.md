@@ -24,9 +24,30 @@ sh codecs/build.sh
 
 ## When it is weighed
 
-A filing only takes part in windows that begin after it. Both were filed inside the window that started at main network block 9,820,800, so the first window that counts for them is 9,828,000 to 9,835,199. The block after it draws the segments, on 30 December. Until then the validator gives the whole pot to UID 0, which means it is burned.
+A filing only takes part in windows that begin after it. Both were filed inside the window that started at main network block 9,820,800, so the first window that counted for them was 9,828,000 to 9,835,199. Until that weighing the validator gave the whole pot to UID 0, which means it was burned.
 
 The run uses the real settings: a window of 7,200 blocks, 16 segments, 90 days.
+
+## The first two weighings
+
+| Window of main network blocks | 9,828,000 to 9,835,199 | 9,835,200 to 9,842,399 |
+|---|---|---|
+| Weights set, UTC | 30 December, 17:41 | 31 December, 14:28 |
+| in testnet block | 8,775,682 | 8,781,916 |
+| 16 segments, bytes | 7,829,317 | 8,224,778 |
+| Filing zero, LZMA | 621,535 | 668,429 |
+| Drift | 593,670 | 633,780 |
+| **Season** | **518,879** | **578,710** |
+| Season against LZMA | **−16.5%** | **−13.4%** |
+| Share of the pot, Drift | 17.9% | 17.7% |
+| Share of the pot, Season | 47.5% | 40.6% |
+| Burned | 34.6% | 41.7% |
+
+Sizes are under the validator's rules, and every segment came back identical. Both authors are ours, so nobody outside has earned anything yet.
+
+**These two days were not normal.** Block producers stopped the main network at block 9,833,943 on 30 December, 06:22 UTC, after a theft. Ordinary transactions came back with block 9,836,159, and the blocks in between are almost empty. Our validator waited until public nodes answered again, then weighed.
+
+One segment of the first window and four of the second come from that quiet stretch. Drift takes 44% to 46% off four of these five and 19% off the fifth, far more than its usual 1% to 10%. The rule counts only the middle half of the segments, so none of the five was averaged into Drift's saving. Season adds less than usual on them, 2% to 8%.
 
 ## Check the digests yourself
 
